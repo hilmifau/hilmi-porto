@@ -12,6 +12,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [lastMailtoUrl, setLastMailtoUrl] = useState("");
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.08 });
 
@@ -24,10 +25,24 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1400));
+
+    const emailSubject = encodeURIComponent(
+      `[Portfolio Inquiry] ${formData.subject || "Contact from Portfolio"} - ${formData.name}`
+    );
+    const emailBody = encodeURIComponent(
+      `Halo Hilmi,\n\nNama: ${formData.name}\nEmail Pengirim: ${formData.email}\nSubjek: ${formData.subject}\n\nPesan:\n${formData.message}\n\n---\nDikirim melalui Formulir Portofolio hilmi-porto`
+    );
+    const mailtoUrl = `mailto:${personal.socials.email}?subject=${emailSubject}&body=${emailBody}`;
+    setLastMailtoUrl(mailtoUrl);
+
+    // Subtle delay for terminal typing UX
+    await new Promise((r) => setTimeout(r, 600));
+
+    // Auto-open email client with pre-filled content
+    window.location.href = mailtoUrl;
+
     setIsSubmitting(false);
     setSubmitted(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   const inputStyle: React.CSSProperties = {
@@ -213,13 +228,30 @@ export default function Contact() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      className="text-xs space-y-2"
+                      className="text-xs space-y-2.5"
                       style={{ fontFamily: "JetBrains Mono, monospace" }}
                     >
-                      <p style={{ color: "#50fa7b" }}>[OK] Sending message...</p>
-                      <p style={{ color: "#50fa7b" }}>[OK] Message queued successfully ✓</p>
-                      <p style={{ color: "#6272a4" }}>[INFO] Expected reply: &lt; 24 hours</p>
-                      <p style={{ color: "#6272a4" }}>[INFO] Thank you for reaching out!</p>
+                      <p style={{ color: "#50fa7b" }}>[OK] Menyiapkan draf email...</p>
+                      <p style={{ color: "#50fa7b" }}>[OK] Aplikasi email Anda telah dibuka ✓</p>
+                      <p style={{ color: "#8be9fd" }}>[INFO] Tujuan: {personal.socials.email}</p>
+                      <p style={{ color: "#cdd9e5" }}>
+                        [INFO] Aplikasi email Anda otomatis terbuka dengan isi pesan yang telah Anda ketik. Silakan klik &quot;Send&quot; pada aplikasi email Anda.
+                      </p>
+
+                      <div className="pt-2 pb-1 border-t border-[#21262d]">
+                        <p style={{ color: "#6272a4" }} className="mb-2">
+                          # Jika aplikasi email belum terbuka otomatis:
+                        </p>
+                        <a
+                          href={lastMailtoUrl}
+                          className="btn-terminal inline-flex items-center gap-1.5 py-1.5 px-3 text-xs"
+                          style={{ color: "#50fa7b" }}
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                          <span>$ buka-draf-email-sekarang ↗</span>
+                        </a>
+                      </div>
+
                       <div className="flex items-center gap-2 mt-4">
                         <span className="prompt-user">guest</span>
                         <span className="prompt-at">@</span>
@@ -229,10 +261,13 @@ export default function Contact() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => setSubmitted(false)}
-                        className="mt-4 btn-terminal text-xs py-1.5 px-3"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setFormData({ name: "", email: "", subject: "", message: "" });
+                        }}
+                        className="mt-2 btn-terminal text-xs py-1.5 px-3"
                       >
-                        $ send another message
+                        $ kirim pesan baru (reset form)
                       </button>
                     </motion.div>
                   ) : (
