@@ -167,7 +167,7 @@ export default function TechStack() {
                     <div>
                       <span style={{ color: "#9cdcfe" }}>&quot;{sectionKey}&quot;</span>
                       <span style={{ color: "#cdd9e5" }}>: {"{"}</span>
-                      <span className="ml-2 text-[10px]" style={{ color: "#6272a4" }}>
+                      <span className="ml-2 text-[12px]" style={{ color: "#6272a4" }}>
                         // {group.category}
                       </span>
                     </div>

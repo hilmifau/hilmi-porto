@@ -68,7 +68,7 @@ export default function Experience() {
                   <div>
                     {idx === 0 && (
                       <span
-                        className="text-[10px] px-2 py-0.5 rounded"
+                        className="text-[12px] px-2 py-0.5 rounded"
                         style={{
                           color: "#50fa7b",
                           border: "1px solid rgba(80,250,123,0.3)",
@@ -122,13 +122,13 @@ export default function Experience() {
                     {/* Key Enterprise Deliverables if any */}
                     {exp.projects && exp.projects.length > 0 && (
                       <div className="mt-3 pt-3 border-t border-[#21262d]">
-                        <p className="text-[11px] font-semibold text-[#8be9fd] mb-2">// Key In-App Deliverables:</p>
+                        <p className="text-[13px] font-semibold text-[#8be9fd] mb-2">// Key In-App Deliverables:</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {exp.projects.map((proj, pIdx) => (
                             <div key={pIdx} className="p-2 rounded bg-[#0d1117]/80 border border-[#21262d]">
-                              <span className="font-bold text-[#50fa7b] text-[11px]">{proj.name}</span>
-                              <p className="text-[10px] text-[#8a8a9a] mt-0.5 leading-snug">{proj.desc}</p>
-                              <span className="inline-block mt-1 text-[9px] text-[#bd93f9]">stack: {proj.tech}</span>
+                              <span className="font-bold text-[#50fa7b] text-[13px]">{proj.name}</span>
+                              <p className="text-[12px] text-[#8a8a9a] mt-0.5 leading-snug">{proj.desc}</p>
+                              <span className="inline-block mt-1 text-[11px] text-[#bd93f9]">stack: {proj.tech}</span>
                             </div>
                           ))}
                         </div>

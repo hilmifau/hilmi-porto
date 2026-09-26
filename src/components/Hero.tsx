@@ -171,13 +171,13 @@ export default function Hero() {
               <span className="text-[#30363d]">|</span>
               <span className="text-[#ffb86c]">📍 Tangerang Selatan</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#cdd9e5]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#cdd9e5]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
               Hilmi Fauzi
             </h1>
-            <p className="text-xs sm:text-sm text-[#50fa7b] font-medium" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+            <p className="text-sm sm:text-base text-[#50fa7b] font-medium" style={{ fontFamily: "JetBrains Mono, monospace" }}>
               Senior Mobile Developer | Android Native &amp; React Native
             </p>
-            <p className="text-[11px] text-[#8a8a9a] mt-0.5" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+            <p className="text-[13px] text-[#8a8a9a] mt-0.5" style={{ fontFamily: "JetBrains Mono, monospace" }}>
               Bank BRI · Ex-Prudential Syariah · Ex-CIMB NIAGA · Hacktiv8 Alum
             </p>
           </div>
@@ -206,7 +206,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); showAll(); }}
-                className="text-[11px] px-2 py-0.5 rounded transition-colors hover:bg-[#30363d]"
+                className="text-[13px] px-2 py-0.5 rounded transition-colors hover:bg-[#30363d]"
                 style={{ color: "#8be9fd", fontFamily: "JetBrains Mono, monospace" }}
                 title="Lewati animasi ketik"
               >
@@ -288,11 +288,11 @@ export default function Hero() {
               <span className="font-bold" style={{ color: "#50fa7b", fontFamily: "JetBrains Mono, monospace" }}>
                 ⚡ RECRUITER FAST-TRACK
               </span>
-              <span className="text-[10px] hidden sm:inline" style={{ color: "#6272a4" }}>
+              <span className="text-[12px] hidden sm:inline" style={{ color: "#6272a4" }}>
                 — Info penting dalam &lt; 5 detik:
               </span>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded" style={{ background: "rgba(80,250,123,0.08)", color: "#50fa7b", border: "1px solid rgba(80,250,123,0.2)" }}>
+            <span className="text-[12px] px-2 py-0.5 rounded" style={{ background: "rgba(80,250,123,0.08)", color: "#50fa7b", border: "1px solid rgba(80,250,123,0.2)" }}>
               ● Open to Work
             </span>
           </div>
@@ -314,18 +314,18 @@ export default function Hero() {
               <div>
                 <div className="flex items-center justify-between text-xs mb-1" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                   <span style={{ color: "#bd93f9", fontWeight: 700 }}>// 01. PROYEK</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded" style={{ background: "rgba(80,250,123,0.1)", color: "#50fa7b", border: "1px solid rgba(80,250,123,0.2)" }}>
+                  <span className="text-[12px] px-1.5 py-0.2 rounded" style={{ background: "rgba(80,250,123,0.1)", color: "#50fa7b", border: "1px solid rgba(80,250,123,0.2)" }}>
                     Enterprise & Apps
                   </span>
                 </div>
-                <p className="font-bold text-xs" style={{ color: "#cdd9e5" }}>
+                <p className="font-bold text-sm" style={{ color: "#cdd9e5" }}>
                   Bank BRI, Prudential &amp; CIMB
                 </p>
-                <p className="text-[11px] mt-1 line-clamp-2" style={{ color: "#8a8a9a" }}>
+                <p className="text-[13px] mt-1 line-clamp-2" style={{ color: "#8a8a9a" }}>
                   BRILink Mobile (1M+ Agents), DPAS Microsite, Junior Indie, Graponka, PO Nari
                 </p>
               </div>
-              <div className="mt-2 text-[11px] font-semibold flex items-center gap-1 group-hover:underline" style={{ color: "#50fa7b", fontFamily: "JetBrains Mono, monospace" }}>
+              <div className="mt-2 text-[13px] font-semibold flex items-center gap-1 group-hover:underline" style={{ color: "#50fa7b", fontFamily: "JetBrains Mono, monospace" }}>
                 <span>$ ls projects/ →</span>
               </div>
             </a>
@@ -344,7 +344,7 @@ export default function Hero() {
               <div>
                 <div className="flex items-center justify-between text-xs mb-1" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                   <span style={{ color: "#8be9fd", fontWeight: 700 }}>// 02. TECH STACK</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded" style={{ background: "rgba(139,233,253,0.1)", color: "#8be9fd", border: "1px solid rgba(139,233,253,0.2)" }}>
+                  <span className="text-[12px] px-1.5 py-0.2 rounded" style={{ background: "rgba(139,233,253,0.1)", color: "#8be9fd", border: "1px solid rgba(139,233,253,0.2)" }}>
                     Core Stack
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export default function Hero() {
                   {["Kotlin", "Android Native", "React Native", "TypeScript", "Clean MVVM", "Next.js", "Node.js", "SSL Pinning"].map((tech) => (
                     <span
                       key={tech}
-                      className="text-[10px] px-1.5 py-0.5 rounded"
+                      className="text-[12px] px-1.5 py-0.5 rounded"
                       style={{
                         background: "rgba(255,255,255,0.04)",
                         color: "#cdd9e5",
@@ -365,7 +365,7 @@ export default function Hero() {
                   ))}
                 </div>
               </div>
-              <div className="mt-2 text-[11px] font-semibold flex items-center gap-1 group-hover:underline" style={{ color: "#8be9fd", fontFamily: "JetBrains Mono, monospace" }}>
+              <div className="mt-2 text-[13px] font-semibold flex items-center gap-1 group-hover:underline" style={{ color: "#8be9fd", fontFamily: "JetBrains Mono, monospace" }}>
                 <span>$ cat skills.json →</span>
               </div>
             </a>
@@ -381,14 +381,14 @@ export default function Hero() {
               <div>
                 <div className="flex items-center justify-between text-xs mb-1" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                   <span style={{ color: "#ffb86c", fontWeight: 700 }}>// 03. KONTAK</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded" style={{ background: "rgba(255,184,108,0.1)", color: "#ffb86c", border: "1px solid rgba(255,184,108,0.2)" }}>
+                  <span className="text-[12px] px-1.5 py-0.2 rounded" style={{ background: "rgba(255,184,108,0.1)", color: "#ffb86c", border: "1px solid rgba(255,184,108,0.2)" }}>
                     &lt; 24h reply
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="w-full text-left flex items-center justify-between text-[11px] px-2 py-1 rounded transition-colors mt-1"
+                  className="w-full text-left flex items-center justify-between text-[13px] px-2 py-1 rounded transition-colors mt-1"
                   style={{
                     background: "rgba(255,255,255,0.03)",
                     border: "1px solid #30363d",
@@ -398,12 +398,12 @@ export default function Hero() {
                   title="Klik untuk salin email"
                 >
                   <span className="truncate">{personal.socials.email}</span>
-                  <span className="text-[10px] shrink-0 ml-1" style={{ color: copiedEmail ? "#50fa7b" : "#6272a4" }}>
+                  <span className="text-[12px] shrink-0 ml-1" style={{ color: copiedEmail ? "#50fa7b" : "#6272a4" }}>
                     {copiedEmail ? "✓ Disalin!" : "📋 Salin"}
                   </span>
                 </button>
               </div>
-              <div className="mt-2 flex items-center justify-between text-[11px]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+              <div className="mt-2 flex items-center justify-between text-[13px]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                 <a
                   href={`https://wa.me/${personal.phone.replace(/[^0-9]/g, "")}`}
                   target="_blank"
@@ -438,7 +438,7 @@ export default function Hero() {
           <a
             href="#projects"
             id="hero-view-projects"
-            className="btn-terminal-filled flex items-center gap-2 px-5 py-2.5 rounded text-sm font-bold"
+            className="btn-terminal-filled flex items-center gap-2 px-5 py-2.5 rounded text-base font-bold"
           >
             <span style={{ color: "#0d1117", opacity: 0.7 }}>$</span>
             <span>ls projects/ (Semua Proyek)</span>
@@ -447,7 +447,7 @@ export default function Hero() {
           <a
             href="#contact"
             id="hero-contact-cta"
-            className="btn-terminal flex items-center gap-2 px-5 py-2.5 rounded text-sm"
+            className="btn-terminal flex items-center gap-2 px-5 py-2.5 rounded text-base"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>./hire-me.sh (Kirim Pesan)</span>
@@ -459,7 +459,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             download="CV_Hilmi_Fauzi.pdf"
             id="hero-resume"
-            className="flex items-center gap-2 px-4 py-2.5 rounded text-sm transition-colors"
+            className="flex items-center gap-2 px-4 py-2.5 rounded text-base transition-colors"
             style={{
               color: "#50fa7b",
               border: "1px solid rgba(80,250,123,0.3)",

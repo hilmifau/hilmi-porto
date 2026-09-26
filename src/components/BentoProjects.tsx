@@ -192,7 +192,7 @@ export default function BentoProjects() {
                           padding: "1px 6px",
                           borderRadius: 3,
                         }}
-                        className="text-[10px]"
+                        className="text-[12px]"
                       >
                         {project.category}
                       </span>
@@ -205,7 +205,7 @@ export default function BentoProjects() {
                             padding: "1px 6px",
                             borderRadius: 3,
                           }}
-                          className="text-[10px]"
+                          className="text-[12px]"
                         >
                           🏢 {project.company}
                         </span>
@@ -215,28 +215,28 @@ export default function BentoProjects() {
                     {/* Title & subtitle */}
                     <div>
                       <p
-                        className="text-sm font-bold glitch-text group-hover:glow-green transition-colors"
+                        className="text-base font-bold glitch-text group-hover:glow-green transition-colors"
                         data-text={project.title}
                         style={{ color: "#50fa7b", fontFamily: "JetBrains Mono, monospace" }}
                       >
                         {project.title}
                       </p>
                       {project.subtitle && (
-                        <p className="text-[11px] text-[#8be9fd] mb-2 font-mono">
+                        <p className="text-[13px] text-[#8be9fd] mb-2 font-mono">
                           {project.subtitle}
                         </p>
                       )}
                     </div>
 
                     {/* Description */}
-                    <p className="text-xs leading-relaxed mb-3 flex-1" style={{ color: "#8a8a9a" }}>
+                    <p className="text-sm leading-relaxed mb-3 flex-1" style={{ color: "#8a8a9a" }}>
                       <span style={{ color: "#6272a4" }}>// </span>
                       {project.description}
                     </p>
 
                     {/* Key Highlights if any */}
                     {project.highlights && project.highlights.length > 0 && (
-                      <div className="mb-3 space-y-1 text-[11px]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+                      <div className="mb-3 space-y-1 text-[13px]" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                         {project.highlights.map((hl, hIdx) => (
                           <div key={hIdx} className="flex items-start gap-1.5 text-[#cdd9e5]">
                             <span className="text-[#50fa7b] shrink-0">+</span>
@@ -265,7 +265,7 @@ export default function BentoProjects() {
                       {project.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-[11px] px-2 py-0.5"
+                          className="text-[13px] px-2 py-0.5"
                           style={{
                             fontFamily: "JetBrains Mono, monospace",
                             color: "#bd93f9",

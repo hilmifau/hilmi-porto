@@ -26,7 +26,7 @@ export default function Footer() {
 
           {/* Brand prompt */}
           <div style={{ fontFamily: "JetBrains Mono, monospace" }}>
-            <a href="#" className="flex items-center gap-1 text-sm mb-1 group">
+            <a href="#" className="flex items-center gap-1 text-base mb-1 group">
               <span style={{ color: "#50fa7b" }} className="group-hover:glow-green transition-all">
                 {personal.name.toLowerCase()}
               </span>
@@ -35,7 +35,7 @@ export default function Footer() {
               <span style={{ color: "#6272a4" }}>:~$</span>
               <span className="term-cursor-line ml-1" />
             </a>
-            <p className="text-xs" style={{ color: "#6272a4" }}>
+            <p className="text-sm" style={{ color: "#6272a4" }}>
               <span style={{ color: "#6272a4" }}>// </span>
               Senior Mobile Developer (Android Native &amp; React Native) · Bank BRI · Prudential · CIMB Niaga
             </p>

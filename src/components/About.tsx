@@ -75,7 +75,7 @@ export default function About() {
 
             {/* Markdown h1 */}
             <motion.div {...staggerItem(1)}>
-              <p className="text-xs mb-3" style={{ color: "#6272a4" }}># About Me</p>
+              <p className="text-sm mb-3" style={{ color: "#6272a4" }}># About Me</p>
               <div className="terminal-window">
                 <div className="terminal-titlebar">
                   <span className="terminal-dot terminal-dot-red" />
@@ -84,13 +84,13 @@ export default function About() {
                   <span className="ml-3 text-xs" style={{ color: "#6272a4" }}>about.md</span>
                 </div>
                 <div className="terminal-body">
-                  <p className="text-base font-bold mb-3 glow-green" style={{ color: "#50fa7b" }}>
+                  <p className="text-lg font-bold mb-3 glow-green" style={{ color: "#50fa7b" }}>
                     # {personal.fullName}
                   </p>
-                  <p className="mb-4 text-sm leading-relaxed" style={{ color: "#cdd9e5" }}>
+                  <p className="mb-4 text-base leading-relaxed" style={{ color: "#cdd9e5" }}>
                     {personal.bio}
                   </p>
-                  <p className="text-sm leading-relaxed" style={{ color: "#8a8a9a" }}>
+                  <p className="text-base leading-relaxed" style={{ color: "#8a8a9a" }}>
                     Delivering mission-critical mobile and web applications across Tier-1 enterprise banking and financial services (Bank BRI, CIMB Niaga, and Prudential Syariah), collaborating with cross-functional Agile squads.
                   </p>
                 </div>
@@ -99,10 +99,10 @@ export default function About() {
 
             {/* Principles as key-value pairs */}
             <motion.div {...staggerItem(2)}>
-              <p className="text-xs mb-3" style={{ color: "#6272a4" }}># Engineering Standards</p>
+              <p className="text-sm mb-3" style={{ color: "#6272a4" }}># Engineering Standards</p>
               <div className="vscode-panel">
                 <div className="vscode-panel-header">config.standards.json</div>
-                <div className="p-4 text-sm space-y-2" style={{ fontFamily: "JetBrains Mono, monospace" }}>
+                <div className="p-4 text-base space-y-2" style={{ fontFamily: "JetBrains Mono, monospace" }}>
                   <div style={{ color: "#6272a4" }}>{"{"}</div>
                   {principles.map((p, i) => (
                     <motion.div key={p.key} {...staggerItem(3 + i)} className="pl-4 flex gap-1 flex-wrap">
@@ -120,7 +120,7 @@ export default function About() {
             {/* Education log */}
             {education && (
               <motion.div {...staggerItem(3)}>
-                <p className="text-xs mb-3" style={{ color: "#6272a4" }}># cat education.log</p>
+                <p className="text-sm mb-3" style={{ color: "#6272a4" }}># cat education.log</p>
                 <div className="terminal-window">
                   <div className="terminal-titlebar">
                     <span className="terminal-dot terminal-dot-red" />
@@ -133,11 +133,11 @@ export default function About() {
                       <div key={idx} className="border-b border-[#21262d] pb-2.5 last:border-b-0 last:pb-0">
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="font-bold text-[#50fa7b]">{edu.institution}</span>
-                          <span className="text-[11px] text-[#6272a4]">{edu.period}</span>
+                          <span className="text-[13px] text-[#6272a4]">{edu.period}</span>
                         </div>
                         <p className="text-[#8be9fd] mt-0.5">{edu.degree}</p>
                         {edu.description && (
-                          <p className="text-[11px] text-[#8a8a9a] mt-1 leading-relaxed">
+                          <p className="text-[13px] text-[#8a8a9a] mt-1 leading-relaxed">
                             <span className="text-[#6272a4]">// </span>{edu.description}
                           </p>
                         )}
@@ -155,7 +155,7 @@ export default function About() {
 
             {/* neofetch output */}
             <motion.div {...staggerItem(2)}>
-              <p className="text-xs mb-3" style={{ color: "#6272a4" }}># neofetch</p>
+              <p className="text-sm mb-3" style={{ color: "#6272a4" }}># neofetch</p>
               <div className="terminal-window">
                 <div className="terminal-titlebar">
                   <span className="terminal-dot terminal-dot-red" />

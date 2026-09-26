@@ -131,7 +131,7 @@ export default function Navbar() {
                 fontFamily: "JetBrains Mono, monospace",
               }}
             >
-              <span className="text-[10px] opacity-60">{link.icon}</span>
+              <span className="text-[12px] opacity-60">{link.icon}</span>
               <span>{link.name}</span>
               {isActive && (
                 <motion.span

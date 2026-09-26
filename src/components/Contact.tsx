@@ -51,7 +51,7 @@ export default function Contact() {
     borderBottom: "1px solid #30363d",
     color: "#50fa7b",
     fontFamily: "JetBrains Mono, monospace",
-    fontSize: "12px",
+    fontSize: "14px",
     outline: "none",
     width: "100%",
     padding: "4px 0 4px 4px",
@@ -177,7 +177,7 @@ export default function Contact() {
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 transition-colors group/link text-[11px]"
+                        className="flex items-center gap-2 transition-colors group/link text-[13px]"
                         style={{ color: "#6272a4" }}
                         onMouseEnter={e => (e.currentTarget.style.color = "#50fa7b")}
                         onMouseLeave={e => (e.currentTarget.style.color = "#6272a4")}
