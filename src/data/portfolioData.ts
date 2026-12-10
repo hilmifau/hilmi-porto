@@ -2,23 +2,25 @@ export interface Project {
   id: string;
   title: string;
   subtitle?: string;
+  year?: string;
   company?: string;
   description: string;
   tags: string[];
   demoUrl?: string;
   githubUrl?: string;
   featured?: boolean;
-  bentoSpan?: string; // CSS grid span class
-  gradient: string;
-  category: string;
+  category: "Enterprise FinTech" | "Mobile App" | "Web & Full-Stack";
   highlights?: string[];
 }
 
 export interface Experience {
   period: string;
+  duration?: string;
+  current?: boolean;
   role: string;
   company: string;
   location: string;
+  employmentType?: string;
   description: string[];
   skills: string[];
   projects?: { name: string; desc: string; tech: string }[];
@@ -33,23 +35,27 @@ export interface Education {
 }
 
 export interface SkillCategory {
+  index: string;
   category: string;
-  skills: { name: string; level?: string; iconName?: string }[];
+  skills: string[];
 }
 
 export const portfolioData = {
   personal: {
     name: "Hilmi",
     fullName: "Hilmi Fauzi",
-    role: "Senior Mobile Developer | Android Native & React Native",
-    tagline: "Senior Mobile Developer with 4+ years of hands-on engineering experience delivering mission-critical applications across Tier-1 enterprise banking and financial services (Bank BRI, CIMB Niaga, Prudential Syariah).",
-    bio: "Results-oriented Senior Mobile Developer with 4+ years of hands-on engineering experience delivering mission-critical mobile and web applications across Tier-1 enterprise banking and financial services (Bank BRI, CIMB Niaga, Prudential Syariah). Deep mastery in Android Native (Kotlin, Java, XML) and cross-platform React Native. Proven track record of architecting public utility payment systems (PGN, PBB), digital micro-insurance platforms, and high-security fintech integrations with clean MVVM architecture, SSL Pinning, and seamless RESTful APIs.",
-    location: "Tangerang Selatan, Indonesia (Available Remote / Hybrid)",
+    role: "Senior Mobile Developer",
+    subRole: "Android Native (Kotlin/Java) · React Native · Next.js",
+    tagline: "Building reliable mobile & web products at enterprise scale",
+    taglineSecondary: "4+ years across Bank BRI, Prudential Syariah & CIMB Niaga",
+    bio: "Senior Mobile Developer with 4+ years of hands-on engineering experience delivering mission-critical mobile and web applications across Tier-1 banking and financial services (Bank BRI, CIMB Niaga, Prudential Syariah). Deep expertise in Android Native (Kotlin, Java, XML), cross-platform React Native, and modern full-stack web applications (Next.js, TypeScript, Node.js) with Clean MVVM architecture and banking-grade SSL Pinning security.",
+    location: "Tangerang Selatan, Indonesia",
+    availabilityNote: "Open to Remote / Hybrid · Full-time & Consulting",
     phone: "+62 858-3268-7037",
     whatsappUrl: "https://wa.me/6285832687037",
     status: {
       available: true,
-      text: "Available for new opportunities",
+      text: "Open to Work",
     },
     socials: {
       github: "https://github.com/hilmifau",
@@ -65,8 +71,8 @@ export const portfolioData = {
   stats: [
     { label: "Years Experience", value: "4+" },
     { label: "Agents & Users Served", value: "1M+" },
-    { label: "Tier-1 Bank & FinTech", value: "3" },
-    { label: "Code Security & Uptime", value: "99.9%" },
+    { label: "Tier-1 Banking & FinTech", value: "3" },
+    { label: "Production Uptime", value: "99.9%" },
   ],
 
   education: [
@@ -75,77 +81,85 @@ export const portfolioData = {
       period: "Nov 2021 – Mar 2022",
       degree: "Full Stack JavaScript Immersive Program",
       status: "Graduated",
-      description: "Intensive 600+ hours software engineering immersive covering React, React Native, Node.js, Express, PostgreSQL, MongoDB, Test-Driven Development (Jest), and Agile CI/CD pipelines.",
+      description:
+        "Intensive 600+ hours software engineering immersive covering React, React Native, Node.js, Express, PostgreSQL, MongoDB, TDD (Jest), and Agile CI/CD.",
     },
     {
       institution: "Universitas Indonesia",
       period: "2017 – 2020",
       degree: "Postgraduate Studies – Mechanical Engineering",
       status: "Completed 34 Credits",
-      description: "Completed 34 academic credits towards Master's degree; focused on computational modeling, algorithmic analysis, and advanced engineering simulation methodologies.",
+      description:
+        "Completed 34 graduate credits focusing on computational modeling, algorithmic analysis, and engineering simulation.",
     },
     {
       institution: "Universitas Sriwijaya",
       period: "2013 – 2017",
       degree: "Bachelor of Education – Mechanical Engineering (S.Pd.)",
       status: "Graduated with Honors",
-      description: "Graduated with honors; led quantitative research projects and developed instructional engineering curriculum and assessment frameworks.",
+      description:
+        "Graduated with honors; led quantitative research projects and developed structured engineering curriculum.",
     },
   ] as Education[],
 
   skillCategories: [
     {
+      index: "01",
       category: "Mobile",
       skills: [
-        { name: "Android Native (Kotlin, Java, XML)" },
-        { name: "React Native" },
-        { name: "Flutter" },
-        { name: "Expo" },
-        { name: "Android Jetpack" },
-        { name: "React Native Bridge (Native Modules)" },
-        { name: "Redux Toolkit & Context API" },
-        { name: "Zustand" },
+        "Android Native (Kotlin)",
+        "Java & XML",
+        "Android Jetpack",
+        "React Native",
+        "RN Native Bridge",
+        "Flutter",
+        "Expo",
+        "Redux Toolkit",
+        "Zustand",
       ],
     },
     {
-      category: "Web & Front-End",
+      index: "02",
+      category: "Web & Frontend",
       skills: [
-        { name: "React.js" },
-        { name: "Next.js (App Router)" },
-        { name: "Vue.js & Vuex" },
-        { name: "TypeScript" },
-        { name: "JavaScript (ES6+)" },
-        { name: "HTML5 & CSS3" },
-        { name: "Tailwind CSS" },
-        { name: "Bootstrap" },
-        { name: "jQuery & Ajax" },
+        "Next.js (App Router)",
+        "React.js",
+        "TypeScript",
+        "JavaScript (ES6+)",
+        "Tailwind CSS",
+        "Vue.js & Vuex",
+        "HTML5 & CSS3",
+        "Bootstrap",
       ],
     },
     {
-      category: "Back-End & Data",
+      index: "03",
+      category: "Backend & Data",
       skills: [
-        { name: "Node.js" },
-        { name: "Express.js" },
-        { name: "PostgreSQL & SQL" },
-        { name: "MongoDB" },
-        { name: "Redis" },
-        { name: "GraphQL & Apollo Client" },
-        { name: "Supabase" },
-        { name: "Prisma ORM" },
-        { name: "RESTful APIs" },
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Firebase Realtime DB",
+        "Supabase",
+        "MongoDB",
+        "Redis",
+        "Prisma ORM",
+        "GraphQL",
+        "RESTful APIs",
       ],
     },
     {
-      category: "DevOps, Testing & Methods",
+      index: "04",
+      category: "Security & Delivery",
       skills: [
-        { name: "SSL Pinning Security" },
-        { name: "Clean Architecture / MVVM" },
-        { name: "Git & GitHub" },
-        { name: "Docker" },
-        { name: "Jest & Supertest" },
-        { name: "Postman API Testing" },
-        { name: "CI/CD Automation" },
-        { name: "Agile / Scrum Methodology" },
+        "Clean Architecture / MVVM",
+        "SSL Pinning Security",
+        "Git & GitHub",
+        "Docker",
+        "Jest & Supertest",
+        "CI/CD Automation",
+        "Postman",
+        "Agile / Scrum",
       ],
     },
   ] as SkillCategory[],
@@ -154,215 +168,250 @@ export const portfolioData = {
     {
       id: "brilink-bri",
       title: "BRILink Mobile & BRISpot",
-      subtitle: "Bank BRI — 1M+ Agents Utility Payments & Micro-Insurance",
+      subtitle: "Utility Bill Payments & Micro-Insurance for 1M+ Agents",
+      year: "2026",
       company: "PT Bank Rakyat Indonesia (Persero) Tbk",
       description:
-        "Architected enterprise bill payment modules on BRILink Mobile using Android Native (Kotlin & XML) with clean MVVM architecture, integrating PGN and PBB utility transactions for 1M+ agents nationwide. Engineered digital micro-insurance pipelines across BRILink & MPOS and enhanced BRISpot credit loan origination app.",
-      tags: ["Android Native", "Kotlin", "XML", "MVVM", "React Native", "Micro-Insurance", "Banking Security"],
+        "Architected enterprise PGN & PBB bill payment modules on BRILink Mobile using Android Native (Kotlin & XML) with Clean MVVM architecture, plus digital micro-insurance workflows across BRILink & MPOS and performance optimization on BRISpot.",
+      tags: ["Android Native", "Kotlin", "XML", "MVVM", "React Native", "SSL Pinning"],
       featured: true,
-      bentoSpan: "col-span-1 md:col-span-2",
-      gradient: "from-blue-600/20 via-sky-500/10 to-transparent",
       category: "Enterprise FinTech",
       highlights: [
-        "Architected PGN & PBB utility bill payment transactions for 1M+ agents nationwide using Kotlin & XML",
-        "Engineered end-to-end digital micro-insurance workflows across BRILink Mobile and MPOS",
-        "Optimized BRISpot credit loan origination app (React Native) for nationwide marketing officers",
-        "Hardened banking security compliance, high test coverage, and clean MVVM architecture",
+        "PGN & PBB utility bill payment transactions serving 1M+ BRILink agents nationwide",
+        "End-to-end digital micro-insurance pipelines across BRILink Mobile and MPOS",
+        "Optimized BRISpot credit loan origination app (React Native) for field marketing officers",
+      ],
+    },
+    {
+      id: "tom-express",
+      title: "TOM Express — Logistics Partner Portal",
+      subtitle: "B2B Shipping Platform & Public Waybill Tracker",
+      year: "2025",
+      company: "Client Project",
+      description:
+        "B2B shipping partner portal (Transportasi Ongkos Murah) supporting Drop Off & Pick Up workflows, LTL 10kg+ cargo, unified partner balance, SPX-integrated waybills, and a no-login public shipment tracker covering 411 cities & 5,709 districts.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "B2B Logistics", "SPX Integration"],
+      demoUrl: "https://tom-express.vercel.app/",
+      featured: true,
+      category: "Web & Full-Stack",
+      highlights: [
+        "Role-based Mitra & Admin TOM portal with partner activation and unified balance",
+        "Public real-time receipt tracking (/track) with timestamped hub transit timeline",
+        "Supports single-parcel & LTL 10kg+ cargo across 411 cities and 5,709 districts",
+      ],
+    },
+    {
+      id: "waliproperty",
+      title: "Wali Property — Villa & Land Investment Hub",
+      subtitle: "Multi-Project Comparison & Site Survey Platform",
+      year: "2025",
+      company: "Client Project",
+      description:
+        "Property specialist and comparison platform helping investors evaluate villa plots, glamping, and land developments across Bogor Selatan, Puncak 2 Sukamakmur, and Cipanas Puncak with SHM legality galleries, siteplans, and WhatsApp survey booking.",
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WhatsApp Integration"],
+      demoUrl: "https://waliproperty.com/",
+      featured: true,
+      category: "Web & Full-Stack",
+      highlights: [
+        "Compares 5 curated villa & land projects with dedicated interactive landing pages",
+        "SHM legality galleries, progress carousels, siteplan previews & FAQ accordions",
+        "Context-aware WhatsApp lead & site-survey booking automation",
+      ],
+    },
+    {
+      id: "abon-burung-store",
+      title: "Abon Burung Official Store",
+      subtitle: "F&B E-Catalog & WhatsApp Checkout Storefront",
+      year: "2025",
+      company: "Client Project",
+      description:
+        "Official e-commerce storefront for Warung Abon Cap Burung (Boyolali), showcasing 41+ meat floss, crispy chips, and traditional snack products across 3 categories with real-time search, sorting, cart drawer, and direct WhatsApp ordering.",
+      tags: ["Next.js", "App Router", "TypeScript", "Tailwind CSS", "E-Commerce", "WordPress Media"],
+      demoUrl: "https://abonburungofficialstore.com/",
+      featured: true,
+      category: "Web & Full-Stack",
+      highlights: [
+        "Filterable /shop catalog across 3 categories with search, sorting & Quick View",
+        "Interactive shopping cart drawer and one-click pre-filled WhatsApp checkout",
+        "Next.js App Router storefront integrated with WordPress media & Shopee links",
+      ],
+    },
+    {
+      id: "vip-undangan-app",
+      title: "VIP Gate & Seating — Event Check-in",
+      subtitle: "Mass QR Generator, Mobile Gate Scanner & Live Monitor",
+      year: "2025",
+      company: "Product Build",
+      description:
+        "Real-time VIP guest invitation and event-gate check-in system featuring bulk Excel guest import, mass QR invitation generation, mobile camera QR check-in (/scan) with duplicate validation, and a fullscreen live seating monitor (/monitor).",
+      tags: ["Next.js", "Firebase Realtime DB", "TypeScript", "QR Scanner", "Tailwind CSS"],
+      demoUrl: "https://vip-undangan-app.vercel.app/",
+      featured: true,
+      category: "Web & Full-Stack",
+      highlights: [
+        "Millisecond real-time sync across gate & monitor via Firebase Realtime Database",
+        "Mobile rear-camera QR check-in with duplicate prevention & audio feedback",
+        "Fullscreen live seating monitor tracking occupancy, attendance %, and seat search",
+      ],
+    },
+    {
+      id: "dpas-prudential",
+      title: "DPAS Microsite & Admin CMS",
+      subtitle: "Prudential Syariah × Bank UOB & Jenius Integration",
+      year: "2025",
+      company: "PT Prudential Sharia Life Assurance",
+      description:
+        "Enterprise web portal and administrative CMS enabling automated employee insurance registration and external partner API configuration between Prudential Syariah, Bank UOB, and Jenius.",
+      tags: ["React.js", "React Native", "TypeScript", "Tailwind CSS", "Redux Toolkit", "SSL Pinning"],
+      featured: true,
+      category: "Enterprise FinTech",
+      highlights: [
+        "DPAS Microsite: Automated partner data intake for Prudential × Bank UOB & Jenius",
+        "DPAS CMS: Admin data management and external partner API configuration",
+        "Implemented SSL Pinning and custom React Native Bridge modules (Android & iOS)",
+      ],
+    },
+    {
+      id: "cimb-banking-suite",
+      title: "CIMB Niaga Consumer Banking Suite",
+      subtitle: "Junior Indie, PL Bundling SA, Staffloan & Islamic Leads",
+      year: "2022–2025",
+      company: "PT Bank CIMB Niaga Tbk",
+      description:
+        "Mission-critical consumer banking features serving millions of active users with 99.9% uptime, including digital savings onboarding for minors, bundled personal loans, employee credit origination, and Islamic banking acquisition.",
+      tags: ["React Native", "React.js", "TypeScript", "Redux", "Bootstrap", "Agile Scrum"],
+      featured: true,
+      category: "Enterprise FinTech",
+      highlights: [
+        "Junior Indie: In-app digital savings onboarding for minors under 18 years old",
+        "PL Bundling SA: In-app bundled personal loan & savings applications",
+        "Staffloan & Islamic Community Leads: Employee credit portal & targeted acquisition",
       ],
     },
     {
       id: "graponka-app",
       title: "Graponka — Residential Community App",
       subtitle: "Digital RT/RW Monthly Dues & Community Hub",
+      year: "2024",
       description:
-        "Full-stack mobile application enabling residential community members to pay monthly RT/RW dues digitally with real-time payment status tracking, automated receipt generation, and push notification reminders. Features an integrated community info hub with announcements, event calendars, facility booking, and resident directory.",
-      tags: ["React Native", "Express.js", "PostgreSQL", "Redux Toolkit", "REST APIs", "Node.js"],
-      featured: true,
-      bentoSpan: "col-span-1",
-      gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
-      category: "Mobile & Full-Stack",
+        "Full-stack mobile application enabling residential community members to pay monthly RT/RW dues digitally with real-time tracking, automated receipts, announcements, event calendars, and facility booking.",
+      tags: ["React Native", "Express.js", "PostgreSQL", "Redux Toolkit", "Node.js"],
+      featured: false,
+      category: "Mobile App",
       highlights: [
         "Digital RT/RW monthly dues payments with real-time tracking & automated receipts",
-        "Urgent community announcements, event calendars, facility booking & resident directory",
-        "High-performance REST API backend with Express.js, PostgreSQL & Redux Toolkit",
+        "Community announcements, event calendars, facility booking & resident directory",
       ],
     },
     {
       id: "office-app",
       title: "Office App — HR & Workforce Platform",
       subtitle: "GPS Attendance, Payroll Engine & HR Admin Panel",
+      year: "2024",
       description:
-        "Comprehensive workforce management application with GPS-based attendance clock-in/clock-out, automated payroll calculation engine, leave request & approval workflows, and real-time employee analytics. Includes an HR admin panel for salary slip generation, tax deduction automation, and overtime tracking.",
-      tags: ["React Native", "Express.js", "PostgreSQL", "RBAC", "REST APIs", "TypeScript"],
-      featured: true,
-      bentoSpan: "col-span-1",
-      gradient: "from-indigo-600/20 via-violet-500/10 to-transparent",
-      category: "Full-Stack Enterprise",
+        "Workforce management platform with GPS-based clock-in/out, automated payroll and tax deduction engine, leave approval workflows, and role-based HR admin panel.",
+      tags: ["React Native", "Express.js", "PostgreSQL", "RBAC", "TypeScript"],
+      featured: false,
+      category: "Mobile App",
       highlights: [
         "GPS-based attendance clock-in/out and automated payroll calculation engine",
-        "HR admin panel for automated salary slips, tax deductions, overtime & leave requests",
-        "Role-based access control (RBAC) powered by React Native, Express.js & PostgreSQL",
+        "HR admin panel for salary slips, tax deductions, overtime & leave approvals",
       ],
     },
     {
       id: "po-nari-mobile",
       title: "PO Nari Mobile — B2B Purchase Order",
-      subtitle: "B2B Supply Chain, Warehouse Sync & Order Pipeline",
+      subtitle: "Supply Chain, Warehouse Sync & Order Pipeline",
+      year: "2024",
       description:
-        "End-to-end B2B purchase order mobile platform connecting warehouses and suppliers to retail store networks. Features automated order creation, real-time inventory synchronization, delivery status tracking, and digital invoice generation.",
-      tags: ["React Native", "Express.js", "PostgreSQL", "B2B Supply Chain", "Push Notifications"],
-      featured: true,
-      bentoSpan: "col-span-1 md:col-span-2",
-      gradient: "from-cyan-600/20 via-blue-500/10 to-transparent",
-      category: "Mobile & Supply Chain",
+        "End-to-end B2B purchase order mobile platform connecting warehouses and suppliers to retail store networks with real-time inventory synchronization, delivery tracking, and digital invoices.",
+      tags: ["React Native", "Express.js", "PostgreSQL", "Push Notifications"],
+      featured: false,
+      category: "Mobile App",
       highlights: [
         "Multi-role architecture for warehouse managers, suppliers, and retail store owners",
-        "Automated order creation, real-time inventory synchronization & digital invoice generation",
-        "Order history analytics and push notification delivery tracking pipelines",
-      ],
-    },
-    {
-      id: "dpas-prudential",
-      title: "DPAS Microsite & Admin CMS",
-      subtitle: "Prudential Syariah × Bank UOB & Jenius",
-      company: "PT Prudential Sharia Life Assurance",
-      description:
-        "Enterprise web portal and administrative CMS managing collaboration between Prudential, Bank UOB, and Jenius for automated employee insurance registration and partner API integration.",
-      tags: ["React.js", "React Native", "TypeScript", "Tailwind CSS", "Redux Toolkit", "SSL Pinning"],
-      featured: true,
-      bentoSpan: "col-span-1",
-      gradient: "from-rose-600/20 via-red-500/10 to-transparent",
-      category: "Enterprise InsurTech",
-      highlights: [
-        "DPAS Microsite: Automated partner data intake for Prudential × Bank UOB & Jenius",
-        "DPAS CMS: Web CMS for data management and external partner API configuration",
-        "SSL Pinning and custom React Native Bridge native modules (Android & iOS)",
-      ],
-    },
-    {
-      id: "cimb-banking-suite",
-      title: "CIMB Niaga Banking Features",
-      subtitle: "Junior Indie, PL Bundling SA & Staffloan",
-      company: "PT Bank CIMB Niaga Tbk",
-      description:
-        "Mission-critical consumer banking features serving millions of active users with 99.9% uptime: Junior Indie (digital savings onboarding for minors <18 y.o.), PL Bundling SA (bundled personal loan & savings), Staffloan employee web app, and Islamic Community Leads.",
-      tags: ["React Native", "React.js", "TypeScript", "Redux", "Bootstrap", "Agile Scrum"],
-      featured: true,
-      bentoSpan: "col-span-1",
-      gradient: "from-amber-600/20 via-orange-500/10 to-transparent",
-      category: "Enterprise FinTech",
-      highlights: [
-        "Junior Indie: In-app digital savings onboarding for minors under 18 years old",
-        "PL Bundling SA: In-app bundled personal loan & savings applications",
-        "Staffloan: Internal web platform for CIMB Niaga employee credit origination",
-        "Islamic Community Leads: Targeted Islamic banking acquisition features",
+        "Real-time inventory synchronization, delivery status & digital invoice generation",
       ],
     },
     {
       id: "pos-system",
       title: "POS — Point of Sale Web Platform",
-      subtitle: "Sales Processing & Real-Time Orders",
+      subtitle: "Real-Time Checkout, Receipts & Inventory",
+      year: "2024",
       description:
-        "Architected scalable POS system with Next.js, Zustand, React, Supabase, and Zod — real-time sales transactions, automated receipt generation, and inventory tracking.",
-      tags: ["Next.js", "Zustand", "React", "Supabase", "Zod", "Tailwind CSS"],
+        "Scalable point-of-sale web platform built with Next.js, Zustand, Supabase, and Zod for real-time sales transactions, receipt generation, and inventory tracking.",
+      tags: ["Next.js", "Zustand", "Supabase", "Zod", "Tailwind CSS"],
       featured: false,
-      bentoSpan: "col-span-1",
-      gradient: "from-teal-500/20 via-emerald-500/10 to-transparent",
-      category: "Web Application",
-      highlights: [
-        "Streamlined sales checkout flow with state management via Zustand",
-        "Reliable validation with Zod and real-time backend persistence with Supabase",
-      ],
-    },
-    {
-      id: "alert-me",
-      title: "Alert Me ! & Coffee Shop Apps",
-      subtitle: "Weather Radar & E-Commerce Mobile App",
-      description:
-        "Engineered Alert Me! (real-time weather forecasts and seismic earthquake tracking) and Coffee Shop Commerce (menu catalog, cart ordering, and payment gateway) using React Native, Redux, and REST APIs.",
-      tags: ["React Native", "Redux", "REST APIs", "Expo", "Git"],
-      featured: false,
-      bentoSpan: "col-span-1",
-      gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
-      category: "Mobile Application",
-    },
-    {
-      id: "ubl-brand-showcase",
-      title: "UBL Platform, Brand Showcase & Jasa Desain",
-      subtitle: "Web & Mobile Ecosystems Portfolio",
-      description:
-        "Integrated custom payment gateways into UBL web platform; built interactive Brand-Showcase mobile app (React Native) and launched client design platforms with Next.js, Express, and Prisma ORM.",
-      tags: ["React Native", "Next.js", "Express.js", "Prisma ORM", "Payment Gateway"],
-      featured: false,
-      bentoSpan: "col-span-1",
-      gradient: "from-purple-600/20 via-pink-500/10 to-transparent",
-      category: "Web & Mobile",
+      category: "Web & Full-Stack",
     },
     {
       id: "undangan-digital",
       title: "Undangan Digital (MH Studio)",
       subtitle: "Interactive Wedding Invitation Platform",
+      year: "2023",
       description:
-        "Designed and deployed digital wedding invitation platform using WordPress and Elementor, providing customizable templates and smooth client delivery workflows.",
+        "Designed and deployed digital wedding invitation platform offering customizable templates and streamlined client delivery workflows.",
       tags: ["WordPress", "Elementor", "Custom CSS", "JavaScript"],
       demoUrl: "https://mhstudio.my.id/",
       featured: false,
-      bentoSpan: "col-span-1",
-      gradient: "from-pink-600/20 via-rose-500/10 to-transparent",
-      category: "Web Application",
+      category: "Web & Full-Stack",
     },
   ] as Project[],
 
   experiences: [
     {
       period: "Feb 2026 – Present",
+      duration: "Current",
+      current: true,
       role: "Mobile Developer",
       company: "PT Bank Rakyat Indonesia (Persero) Tbk",
       location: "Jakarta, Indonesia",
+      employmentType: "Full-time",
       description: [
-        "Architected and deployed enterprise bill payment modules on BRILink Mobile using Android Native (Kotlin & XML), integrating PGN (Perusahaan Gas Negara) and PBB (Pajak Bumi & Bangunan) utility transactions for 1M+ agents nationwide.",
-        "Engineered end-to-end digital micro-insurance workflows across BRILink Mobile and MPOS (policy purchase, sales pipelines, automated claim submissions), streamlining insurance distribution to rural and suburban communities.",
-        "Developed and maintained BRISpot credit loan origination app (React Native), enhancing UI responsiveness, memory utilization, and cross-platform stability for nationwide field marketing officers.",
-        "Collaborated with cross-functional Agile squads (Product, UI/UX, Backend, QA) to enforce banking security compliance, test coverage, and clean modular standards.",
+        "Architected and deployed PGN & PBB enterprise bill payment modules on BRILink Mobile using Android Native (Kotlin & XML) with Clean MVVM, serving 1M+ agents nationwide.",
+        "Engineered end-to-end digital micro-insurance workflows across BRILink Mobile and MPOS (policy purchase, sales pipelines, automated claims).",
+        "Maintained and optimized BRISpot credit loan origination app (React Native), improving UI responsiveness and memory efficiency for field marketing officers.",
+        "Collaborated with cross-functional Agile squads to enforce banking security compliance, test coverage, and clean modular standards.",
       ],
       skills: [
         "Android Native (Kotlin, Java, XML)",
         "Clean Architecture / MVVM",
         "React Native",
         "Android Jetpack",
-        "Banking Security",
         "SSL Pinning",
         "RESTful APIs",
-        "Agile Scrum",
       ],
       projects: [
         {
           name: "BRILink Mobile (PGN & PBB)",
           desc: "Enterprise bill payment utility modules for 1M+ agents nationwide.",
-          tech: "Android Native (Kotlin & XML), Clean MVVM, REST APIs",
+          tech: "Android Native (Kotlin & XML), Clean MVVM",
         },
         {
           name: "Micro-Insurance (BRILink & MPOS)",
-          desc: "End-to-end digital insurance: policy purchase, pipelines & automated claim submissions.",
-          tech: "Android Native, MPOS Integration, Banking Security",
+          desc: "Digital policy purchase, sales pipelines & automated claim submissions.",
+          tech: "Android Native, MPOS Integration",
         },
         {
           name: "BRISpot Mobile",
           desc: "Credit loan origination app for nationwide field marketing officers.",
-          tech: "React Native, Redux, Performance Optimization",
+          tech: "React Native, Redux",
         },
       ],
     },
     {
       period: "Mar 2025 – Feb 2026",
+      duration: "1 yr",
+      current: false,
       role: "Front End & Mobile Developer",
       company: "PT Prudential Sharia Life Assurance",
       location: "Jakarta, Indonesia",
+      employmentType: "Full-time",
       description: [
-        "Built high-performance cross-platform mobile apps (React Native) and modern web portals (React.js, TypeScript) aligned with institutional Sharia insurance compliance.",
+        "Built cross-platform mobile apps (React Native) and modern web portals (React.js, TypeScript) aligned with Sharia insurance compliance.",
         "Spearheaded DPAS Microsite and DPAS Admin CMS development, enabling partner integration with Bank UOB and Jenius for automated employee insurance registration.",
-        "Implemented SSL Pinning and custom React Native Bridge modules to interface seamlessly with native Android & iOS capabilities.",
-        "Translated UI/UX prototypes into pixel-perfect, responsive components using Tailwind CSS and Redux Toolkit across desktop, tablet, and mobile.",
+        "Implemented SSL Pinning and custom React Native Bridge modules to interface with native Android & iOS capabilities.",
+        "Delivered responsive, pixel-perfect UI components using Tailwind CSS and Redux Toolkit across desktop, tablet, and mobile.",
       ],
       skills: [
         "React Native",
@@ -370,54 +419,53 @@ export const portfolioData = {
         "TypeScript",
         "Tailwind CSS",
         "Redux Toolkit",
-        "Context API",
         "SSL Pinning",
         "RN Bridge",
-        "Git",
       ],
       projects: [
         {
           name: "DPAS Microsite",
-          desc: "Enterprise web portal for Prudential × Bank UOB & Jenius employee insurance creation.",
-          tech: "React.js, Tailwind CSS, Redux, TypeScript",
+          desc: "Enterprise web portal for Prudential × Bank UOB & Jenius insurance creation.",
+          tech: "React.js, Tailwind CSS, TypeScript",
         },
         {
           name: "DPAS Admin CMS",
-          desc: "Web CMS for admin data management and external partner API creation.",
-          tech: "React.js, Tailwind CSS, TypeScript, REST APIs",
+          desc: "Admin CMS for data management and external partner API configuration.",
+          tech: "React.js, Tailwind CSS, REST APIs",
         },
       ],
     },
     {
-      period: "May 2022 – Feb 2025 (2 yrs 9 mos)",
+      period: "May 2022 – Feb 2025",
+      duration: "2 yrs 9 mos",
+      current: false,
       role: "Front End & Mobile Developer",
       company: "PT Bank CIMB Niaga Tbk",
       location: "Jakarta, Indonesia",
+      employmentType: "Full-time",
       description: [
-        "Engineered mission-critical consumer banking mobile features (React Native & React.js), serving millions of active users with 99.9% uptime.",
+        "Engineered consumer banking mobile & web features (React Native & React.js) serving millions of active users with 99.9% uptime.",
         "Delivered Junior Indie (digital savings onboarding for minors) and PL Bundling SA (bundled personal loan & savings), accelerating customer acquisition.",
-        "Developed Staffloan (employee credit origination web portal) and Islamic Community Leads (targeted Islamic banking acquisition features).",
-        "Executed Agile Scrum ceremonies; consistently met sprint commitments with clean git workflows and zero production regressions.",
+        "Developed Staffloan (employee credit origination web portal) and Islamic Community Leads acquisition features.",
+        "Executed Agile Scrum ceremonies, maintaining clean Git workflows and zero production regressions.",
       ],
       skills: [
         "React Native",
         "React.js",
         "TypeScript",
-        "Bootstrap",
         "Redux",
+        "Bootstrap",
         "Agile Scrum",
-        "REST APIs",
-        "Git",
       ],
       projects: [
         {
           name: "Junior Indie",
-          desc: "In-app digital savings onboarding feature for minors (<18 y.o.).",
+          desc: "In-app digital savings onboarding for minors (<18 y.o.).",
           tech: "React Native, Redux, TypeScript",
         },
         {
           name: "PL Bundling SA",
-          desc: "In-app bundled personal loan & savings application feature.",
+          desc: "In-app bundled personal loan & savings application.",
           tech: "React Native, Redux, TypeScript",
         },
         {
@@ -427,21 +475,24 @@ export const portfolioData = {
         },
         {
           name: "Islamic Community Leads",
-          desc: "In-app mobile Islamic banking products features for Islamic community members.",
+          desc: "Targeted Islamic banking acquisition mobile features.",
           tech: "React Native, Redux, TypeScript",
         },
       ],
     },
     {
       period: "2020 – 2022",
+      duration: "2 yrs",
+      current: false,
       role: "Business Owner & Operations Lead",
       company: "Self-Employed Automotive Venture",
       location: "Tangerang Selatan, Indonesia",
+      employmentType: "Founder",
       description: [
-        "Founded and operated automotive commercial business; managed procurement, budgeting, quality inspection, client negotiation, and market distribution strategies.",
-        "Cultivated strong problem-solving and business negotiation foundations before pivoting to software engineering via Hacktiv8.",
+        "Founded and operated an automotive commercial venture; managed procurement, budgeting, quality inspection, and client negotiation.",
+        "Built strong problem-solving and stakeholder communication skills prior to transitioning into software engineering via Hacktiv8.",
       ],
-      skills: ["Business Operations", "Budgeting", "Client Negotiation", "Market Distribution"],
+      skills: ["Business Operations", "Budgeting", "Client Negotiation"],
     },
   ] as Experience[],
 };

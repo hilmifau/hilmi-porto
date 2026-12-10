@@ -1,198 +1,388 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useMemo } from "react";
 import { portfolioData } from "@/data/portfolioData";
-import { ChevronRight, Menu, X } from "lucide-react";
+import {
+  Sun,
+  Moon,
+  Search,
+  Menu,
+  X,
+  FileText,
+  ExternalLink,
+  Copy,
+  Check,
+  ArrowUpRight,
+} from "lucide-react";
 
 const navLinks = [
-  { name: "about.md",      href: "#about",      id: "about",      icon: "📄" },
-  { name: "skills.json",   href: "#skills",     id: "skills",     icon: "📦" },
-  { name: "projects/",     href: "#projects",   id: "projects",   icon: "📁" },
-  { name: "experience.log",href: "#experience", id: "experience", icon: "📋" },
-  { name: "contact.sh",    href: "#contact",    id: "contact",    icon: "📬" },
+  { name: "About", href: "#about" },
+  { name: "Projects", href: "#projects" },
+  { name: "Stack", href: "#skills" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-      const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
-      const scrollPos = window.scrollY + 120;
-      let current = "";
-      for (const section of sections) {
-        if (section && section.offsetTop <= scrollPos) current = section.id;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
+        setMobileMenuOpen(false);
       }
-      setActiveSection(current);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const toggleTheme = () => {
+    const next = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(portfolioData.personal.socials.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const searchResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const projects = portfolioData.projects
+      .filter(
+        (p) =>
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
+      )
+      .slice(0, 6);
+
+    const experiences = portfolioData.experiences.filter(
+      (e) =>
+        !q ||
+        e.company.toLowerCase().includes(q) ||
+        e.role.toLowerCase().includes(q) ||
+        e.skills.some((s) => s.toLowerCase().includes(q))
+    );
+
+    return { projects, experiences };
+  }, [query]);
+
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: "#1c1c1c",
-        borderBottom: `1px solid ${isScrolled ? "#30363d" : "#2d2d2d"}`,
-        boxShadow: isScrolled ? "0 4px 24px rgba(0,0,0,0.5)" : "none",
-      }}
-    >
-      {/* VS Code Title Bar top strip */}
-      <div
-        className="flex items-center justify-between px-4 py-2"
-        style={{ background: "#2d2d2d", borderBottom: "1px solid #1c1c1c" }}
+    <>
+      <header
+        className="sticky top-0 z-50 border-b backdrop-blur-md transition-colors"
+        style={{
+          backgroundColor: "color-mix(in srgb, var(--bg) 86%, transparent)",
+          borderColor: "var(--border)",
+        }}
       >
-        {/* Traffic lights + Brand */}
-        <div className="flex items-center gap-3">
-          {/* macOS-style window dots */}
-          <div className="hidden sm:flex items-center gap-1.5">
-            <span className="terminal-dot terminal-dot-red" />
-            <span className="terminal-dot terminal-dot-yellow" />
-            <span className="terminal-dot terminal-dot-green" />
-          </div>
-          <div className="w-px h-4 bg-[#404040] hidden sm:block" />
+        <div className="editorial-col h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+          {/* Brand */}
           <a
             href="#"
-            className="flex items-center gap-1.5 text-xs"
-            style={{ color: "#cdd9e5" }}
+            className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight whitespace-nowrap shrink-0"
+            style={{ color: "var(--fg)" }}
           >
-            <span style={{ color: "#50fa7b" }}>▶</span>
-            <span style={{ fontFamily: "JetBrains Mono, monospace" }}>
-              <span style={{ color: "#50fa7b" }}>{portfolioData.personal.name.toLowerCase()}</span>
-              <span style={{ color: "#6272a4" }}>@</span>
-              <span style={{ color: "#8be9fd" }}>dev</span>
-              <span style={{ color: "#6272a4" }}>:~$</span>
-            </span>
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ backgroundColor: "var(--accent)" }}
+              title="Open to Work"
+            />
+            <span>hilmi.dev</span>
           </a>
-        </div>
 
-        {/* Center: editor title */}
-        <span className="text-xs hidden md:block" style={{ color: "#6272a4" }}>
-          Portfolio — VS Code
-        </span>
-
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-2">
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            id="navbar-cta"
-            className="btn-terminal text-xs py-1.5 px-3"
-          >
-            <span style={{ color: "#6272a4" }}>$</span>
-            <span> hire --me</span>
-          </motion.a>
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-1.5 rounded transition-colors"
-          style={{ color: "#cdd9e5" }}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <AnimatePresence mode="wait">
-            {mobileMenuOpen ? (
-              <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                <X className="w-5 h-5" />
-              </motion.div>
-            ) : (
-              <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                <Menu className="w-5 h-5" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </button>
-      </div>
-
-      {/* VS Code File Tabs */}
-      <div
-        className="hidden md:flex items-end overflow-x-auto"
-        style={{ background: "#1c1c1c", borderBottom: "1px solid #2d2d2d" }}
-      >
-        {navLinks.map((link) => {
-          const isActive = activeSection === link.id;
-          return (
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-4 lg:gap-5">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="font-mono text-xs transition-opacity hover:opacity-100 opacity-70"
+                style={{ color: "var(--fg)" }}
+              >
+                {link.name}
+              </a>
+            ))}
             <a
-              key={link.name}
-              href={link.href}
-              className="relative flex items-center gap-1.5 px-4 py-2 text-xs whitespace-nowrap transition-all"
-              style={{
-                background: isActive ? "#0d1117" : "transparent",
-                color: isActive ? "#cdd9e5" : "#6272a4",
-                borderRight: "1px solid #2d2d2d",
-                borderTop: isActive ? "1px solid #50fa7b" : "1px solid transparent",
-                fontFamily: "JetBrains Mono, monospace",
-              }}
+              href={portfolioData.personal.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs transition-opacity hover:opacity-100 opacity-80"
+              style={{ color: "var(--fg)" }}
             >
-              <span className="text-[12px] opacity-60">{link.icon}</span>
-              <span>{link.name}</span>
-              {isActive && (
-                <motion.span
-                  layoutId="tab-indicator"
-                  className="absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "#50fa7b" }}
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
+              <span>Resume</span>
+              <ArrowUpRight className="w-3 h-3" />
             </a>
-          );
-        })}
-        {/* Remaining space */}
-        <div className="flex-1" style={{ borderBottom: "1px solid #2d2d2d" }} />
-      </div>
+          </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
+          {/* Actions: Search, Theme Toggle, Mobile Menu */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border text-xs font-mono transition-colors hover:opacity-90"
+              style={{
+                borderColor: "var(--border)",
+                backgroundColor: "var(--bg-subtle)",
+                color: "var(--fg-muted)",
+              }}
+              aria-label="Quick search"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline text-[11px]">Search</span>
+              <kbd
+                className="hidden sm:inline-block px-1 py-0.2 rounded text-[10px] border"
+                style={{
+                  borderColor: "var(--border)",
+                  backgroundColor: "var(--bg)",
+                }}
+              >
+                ⌘K
+              </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-md border transition-colors hover:opacity-80"
+              style={{
+                borderColor: "var(--border)",
+                backgroundColor: "var(--bg-subtle)",
+                color: "var(--fg)",
+              }}
+              aria-label="Toggle color theme"
+              title="Toggle light/dark mode"
+            >
+              <Sun className="w-4 h-4 hidden dark:block" />
+              <Moon className="w-4 h-4 block dark:hidden" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden p-2 rounded-md border transition-colors"
+              style={{
+                borderColor: "var(--border)",
+                backgroundColor: "var(--bg-subtle)",
+                color: "var(--fg)",
+              }}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            style={{ background: "#1c1c1c", borderBottom: "1px solid #30363d", overflow: "hidden" }}
+          <div
+            className="md:hidden border-t px-4 py-3 space-y-1"
+            style={{
+              borderColor: "var(--border)",
+              backgroundColor: "var(--bg)",
+            }}
           >
-            <div className="px-4 py-3 flex flex-col gap-1">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className="flex items-center gap-2 px-3 py-2 rounded text-xs transition-colors"
-                  style={{
-                    color: activeSection === link.id ? "#50fa7b" : "#cdd9e5",
-                    background: activeSection === link.id ? "rgba(80,250,123,0.08)" : "transparent",
-                    fontFamily: "JetBrains Mono, monospace",
-                  }}
-                >
-                  <ChevronRight className="w-3 h-3" style={{ color: "#6272a4" }} />
-                  <span style={{ color: "#6272a4" }}>./</span>
-                  <span>{link.name}</span>
-                </motion.a>
-              ))}
-              <div className="pt-2 mt-2" style={{ borderTop: "1px solid #30363d" }}>
-                <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="btn-terminal-filled w-full flex items-center justify-center gap-2 text-xs py-2 rounded"
-                  style={{ fontFamily: "JetBrains Mono, monospace" }}
-                >
-                  <span>$ hire --me</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                style={{ color: "var(--fg)" }}
+              >
+                {link.name}
+              </a>
+            ))}
+            <a
+              href={portfolioData.personal.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium"
+              style={{ color: "var(--fg)" }}
+            >
+              <FileText className="w-4 h-4" />
+              <span>Download Resume (PDF)</span>
+            </a>
+          </div>
         )}
-      </AnimatePresence>
-    </header>
+      </header>
+
+      {/* Command Palette / Quick Jump Modal for HR */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4"
+          style={{ backgroundColor: "rgba(0, 0, 0, 0.55)" }}
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg rounded-xl border shadow-2xl overflow-hidden"
+            style={{
+              backgroundColor: "var(--bg)",
+              borderColor: "var(--border-strong)",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className="flex items-center gap-2.5 px-4 py-3 border-b"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <Search className="w-4 h-4 shrink-0" style={{ color: "var(--fg-muted)" }} />
+              <input
+                type="text"
+                autoFocus
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search projects, skills, companies (e.g. Kotlin, BRI, Next.js)..."
+                className="w-full bg-transparent text-sm outline-none"
+                style={{ color: "var(--fg)" }}
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="text-xs font-mono px-1.5 py-0.5 rounded border"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--fg-muted)",
+                }}
+              >
+                ESC
+              </button>
+            </div>
+
+            <div className="max-h-80 overflow-y-auto p-3 space-y-4">
+              {/* Quick Actions */}
+              <div>
+                <p
+                  className="px-2 mb-1.5 font-mono text-[11px] uppercase tracking-wider"
+                  style={{ color: "var(--fg-muted)" }}
+                >
+                  Quick Actions
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <a
+                    href={portfolioData.personal.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSearchOpen(false)}
+                    className="flex items-center gap-2 px-2.5 py-2 rounded-lg border text-xs font-medium transition-colors hover:opacity-80"
+                    style={{
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--bg-subtle)",
+                    }}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Open Resume / CV</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="flex items-center gap-2 px-2.5 py-2 rounded-lg border text-xs font-medium text-left transition-colors hover:opacity-80"
+                    style={{
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--bg-subtle)",
+                    }}
+                  >
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>{copied ? "Email Copied!" : "Copy Email Address"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Matching Projects */}
+              {searchResults.projects.length > 0 && (
+                <div>
+                  <p
+                    className="px-2 mb-1.5 font-mono text-[11px] uppercase tracking-wider"
+                    style={{ color: "var(--fg-muted)" }}
+                  >
+                    Projects
+                  </p>
+                  <div className="space-y-1">
+                    {searchResults.projects.map((p) => (
+                      <a
+                        key={p.id}
+                        href={p.demoUrl || "#projects"}
+                        target={p.demoUrl ? "_blank" : undefined}
+                        rel={p.demoUrl ? "noopener noreferrer" : undefined}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-sm transition-colors hover:bg-[var(--bg-muted)]"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{p.title}</p>
+                          <p
+                            className="text-xs truncate"
+                            style={{ color: "var(--fg-muted)" }}
+                          >
+                            {p.subtitle || p.category}
+                          </p>
+                        </div>
+                        {p.demoUrl && (
+                          <ExternalLink
+                            className="w-3.5 h-3.5 shrink-0"
+                            style={{ color: "var(--fg-muted)" }}
+                          />
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Matching Experience */}
+              {searchResults.experiences.length > 0 && (
+                <div>
+                  <p
+                    className="px-2 mb-1.5 font-mono text-[11px] uppercase tracking-wider"
+                    style={{ color: "var(--fg-muted)" }}
+                  >
+                    Experience
+                  </p>
+                  <div className="space-y-1">
+                    {searchResults.experiences.map((exp, idx) => (
+                      <a
+                        key={idx}
+                        href="#experience"
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-sm transition-colors hover:bg-[var(--bg-muted)]"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-medium truncate">{exp.company}</p>
+                          <p
+                            className="text-xs truncate"
+                            style={{ color: "var(--fg-muted)" }}
+                          >
+                            {exp.role} · {exp.period}
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

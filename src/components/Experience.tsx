@@ -1,178 +1,316 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useState } from "react";
 import { portfolioData } from "@/data/portfolioData";
-
-const commitHashes = ["d8b4e21", "f9b3a12", "c7d4e88", "a1f0b93"];
+import { ChevronDown, ChevronUp, MapPin, Briefcase, GraduationCap } from "lucide-react";
 
 export default function Experience() {
-  const { experiences } = portfolioData;
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.08 });
+  const { experiences, education } = portfolioData;
+
+  // Default expand top 3 enterprise engineering roles for HR clarity
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({
+    0: true,
+    1: true,
+    2: true,
+    3: false,
+  });
+
+  const toggle = (idx: number) => {
+    setExpanded((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   return (
-    <section id="experience" className="py-6 sm:py-8 relative" ref={sectionRef} style={{ background: "#0d1117" }}>
-      <div className="term-divider" />
+    <>
+      <section id="experience">
+        {/* Hatched separator */}
+        <div className="hatched-band">
+          <div className="editorial-col h-full" />
+        </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Section prompt */}
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.4 }}
-          className="flex flex-wrap items-center justify-between gap-y-2 gap-x-3 py-3 text-xs"
-          style={{ fontFamily: "JetBrains Mono, monospace", borderBottom: "1px solid #21262d" }}
-        >
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="prompt-user">guest</span>
-            <span className="prompt-at">@</span>
-            <span className="prompt-host">hilmi-dev</span>
-            <span className="prompt-at">:</span>
-            <span className="prompt-path">~/career</span>
-            <span className="prompt-dollar">$</span>
-            <span className="ml-1" style={{ color: "#cdd9e5" }}>git log</span>
-            <span style={{ color: "#bd93f9" }}> --all</span>
-            <span style={{ color: "#8be9fd" }}> --pretty=format:</span>
-            <span style={{ color: "#ffb86c" }}>&quot;%h %s&quot;</span>
-          </div>
-          <span className="section-label shrink-0">// 04. experience</span>
-        </motion.div>
+        <div className="section-band">
+          <div className="editorial-col">
+            {/* Header */}
+            <div className="p-6 sm:p-8 pb-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight">
+                  Experience
+                </h2>
+                <span
+                  className="font-mono text-xs"
+                  style={{ color: "var(--fg-muted)" }}
+                >
+                  4+ Years · Enterprise Banking &amp; FinTech
+                </span>
+              </div>
+            </div>
 
-        {/* Timeline entries */}
-        <div className="mt-4 space-y-3.5">
-          {experiences.map((exp, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 14 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.45, ease: "easeOut", delay: 0.2 + idx * 0.12 }}
+            {/* Experience List */}
+            <div
+              className="divide-y border-t"
+              style={{ borderColor: "var(--border)" }}
             >
-              <div
-                className="terminal-window group"
-                onMouseEnter={e => (e.currentTarget.style.borderColor = "#50fa7b40")}
-                onMouseLeave={e => (e.currentTarget.style.borderColor = "#30363d")}
-              >
-                {/* Chrome */}
-                <div className="terminal-titlebar justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span className="terminal-dot terminal-dot-red" />
-                    <span className="terminal-dot terminal-dot-yellow" />
-                    <span className="terminal-dot terminal-dot-green" />
-                  </div>
-                  <div className="flex items-center gap-2 text-xs" style={{ fontFamily: "JetBrains Mono, monospace" }}>
-                    <span className="git-hash">{commitHashes[idx % commitHashes.length]}</span>
-                    <span style={{ color: "#30363d" }}>·</span>
-                    <span style={{ color: "#6272a4" }}>{exp.period}</span>
-                  </div>
-                  <div>
-                    {idx === 0 && (
-                      <span
-                        className="text-[12px] px-2 py-0.5 rounded"
-                        style={{
-                          color: "#50fa7b",
-                          border: "1px solid rgba(80,250,123,0.3)",
-                          background: "rgba(80,250,123,0.08)",
-                          fontFamily: "JetBrains Mono, monospace",
-                        }}
-                      >
-                        HEAD → main
-                      </span>
-                    )}
-                  </div>
-                </div>
+              {experiences.map((exp, idx) => {
+                const isOpen = !!expanded[idx];
 
-                {/* Body */}
-                <div className="terminal-body text-xs" style={{ fontFamily: "JetBrains Mono, monospace" }}>
-                  {/* Commit header */}
-                  <div className="mb-3">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span style={{ color: "#f1fa8c" }}>commit</span>
-                      <span className="git-hash">{commitHashes[idx % commitHashes.length]}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span style={{ color: "#f1fa8c" }}>Author:</span>
-                      <span style={{ color: "#50fa7b" }}>{exp.role}</span>
-                      <span style={{ color: "#6272a4" }}>at</span>
-                      <span style={{ color: "#8be9fd" }}>{exp.company}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span style={{ color: "#f1fa8c" }}>Date:</span>
-                      <span style={{ color: "#6272a4" }}>{exp.period}</span>
-                      <span style={{ color: "#30363d" }}>·</span>
-                      <span style={{ color: "#6272a4" }}>{exp.location}</span>
-                    </div>
-                  </div>
-
-                  <div style={{ borderTop: "1px solid #21262d" }} className="pt-3 mb-3">
-                    <p className="mb-2 font-semibold" style={{ color: "#cdd9e5" }}>
-                      feat: {exp.role.toLowerCase()} @ {exp.company}
-                    </p>
-
-                    {/* Description as diff-style lines */}
-                    <div className="space-y-1 ml-2">
-                      {exp.description.map((desc, dIdx) => (
-                        <div key={dIdx} className="flex gap-2">
-                          <span className="git-add shrink-0">+</span>
-                          <span style={{ color: "#8a8a9a" }}>{desc}</span>
+                return (
+                  <div
+                    key={idx}
+                    className="p-6 sm:p-8 space-y-3"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    {/* Company & Status Row */}
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => toggle(idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          toggle(idx);
+                        }
+                      }}
+                      className="flex items-start justify-between gap-4 cursor-pointer group"
+                    >
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div
+                          className="mt-0.5 w-9 h-9 rounded-lg border flex items-center justify-center shrink-0"
+                          style={{
+                            borderColor: "var(--border)",
+                            backgroundColor: "var(--bg-subtle)",
+                            color: "var(--fg-secondary)",
+                          }}
+                        >
+                          <Briefcase className="w-4 h-4" />
                         </div>
-                      ))}
+
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="text-base font-semibold tracking-tight group-hover:underline underline-offset-4">
+                              {exp.company}
+                            </h3>
+                            {exp.current && (
+                              <span
+                                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono border"
+                                style={{
+                                  borderColor: "var(--border)",
+                                  backgroundColor: "var(--bg-subtle)",
+                                  color: "var(--accent-blue)",
+                                }}
+                              >
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full"
+                                  style={{ backgroundColor: "var(--accent-blue)" }}
+                                />
+                                Current
+                              </span>
+                            )}
+                          </div>
+
+                          <p
+                            className="text-sm font-medium mt-0.5"
+                            style={{ color: "var(--fg-secondary)" }}
+                          >
+                            {exp.role}
+                          </p>
+
+                          <div
+                            className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono mt-1"
+                            style={{ color: "var(--fg-muted)" }}
+                          >
+                            <span>{exp.period}</span>
+                            {exp.duration && !exp.current && (
+                              <>
+                                <span>·</span>
+                                <span>{exp.duration}</span>
+                              </>
+                            )}
+                            <span>·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="w-3 h-3" />
+                              {exp.location}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        className="p-1.5 rounded-md shrink-0"
+                        style={{ color: "var(--fg-muted)" }}
+                      >
+                        {isOpen ? (
+                          <ChevronUp className="w-4 h-4" />
+                        ) : (
+                          <ChevronDown className="w-4 h-4" />
+                        )}
+                      </span>
                     </div>
 
-                    {/* Key Enterprise Deliverables if any */}
-                    {exp.projects && exp.projects.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-[#21262d]">
-                        <p className="text-[13px] font-semibold text-[#8be9fd] mb-2">// Key In-App Deliverables:</p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {exp.projects.map((proj, pIdx) => (
-                            <div key={pIdx} className="p-2 rounded bg-[#0d1117]/80 border border-[#21262d]">
-                              <span className="font-bold text-[#50fa7b] text-[13px]">{proj.name}</span>
-                              <p className="text-[12px] text-[#8a8a9a] mt-0.5 leading-snug">{proj.desc}</p>
-                              <span className="inline-block mt-1 text-[11px] text-[#bd93f9]">stack: {proj.tech}</span>
+                    {/* Expanded Details */}
+                    {isOpen && (
+                      <div className="pl-0 sm:pl-12 pt-2 space-y-4">
+                        <ul
+                          className="space-y-2 text-sm leading-relaxed"
+                          style={{ color: "var(--fg-secondary)" }}
+                        >
+                          {exp.description.map((desc, dIdx) => (
+                            <li key={dIdx} className="flex items-start gap-2.5">
+                              <span
+                                className="mt-2 w-1.5 h-1.5 rounded-full shrink-0"
+                                style={{ backgroundColor: "var(--fg-muted)" }}
+                              />
+                              <span>{desc}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        {exp.projects && exp.projects.length > 0 && (
+                          <div className="space-y-2">
+                            <p
+                              className="font-mono text-xs"
+                              style={{ color: "var(--fg-muted)" }}
+                            >
+                              Key Deliverables
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              {exp.projects.map((proj, pIdx) => (
+                                <div
+                                  key={pIdx}
+                                  className="p-3 rounded-lg border"
+                                  style={{
+                                    borderColor: "var(--border)",
+                                    backgroundColor: "var(--bg-subtle)",
+                                  }}
+                                >
+                                  <p className="text-xs font-semibold">
+                                    {proj.name}
+                                  </p>
+                                  <p
+                                    className="text-xs mt-1 leading-relaxed"
+                                    style={{ color: "var(--fg-secondary)" }}
+                                  >
+                                    {proj.desc}
+                                  </p>
+                                  <p
+                                    className="font-mono text-[11px] mt-1.5"
+                                    style={{ color: "var(--fg-muted)" }}
+                                  >
+                                    {proj.tech}
+                                  </p>
+                                </div>
+                              ))}
                             </div>
+                          </div>
+                        )}
+
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {exp.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="px-2.5 py-0.5 rounded-md border font-mono text-[11px]"
+                              style={{
+                                borderColor: "var(--border)",
+                                backgroundColor: "var(--bg-subtle)",
+                                color: "var(--fg-secondary)",
+                              }}
+                            >
+                              {skill}
+                            </span>
                           ))}
                         </div>
                       </div>
                     )}
                   </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                  {/* Skill tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-3" style={{ borderTop: "1px solid #21262d" }}>
-                    <span style={{ color: "#6272a4" }}>tags:</span>
-                    {exp.skills.map((skill, sIdx) => (
+      {/* Education Section */}
+      <section id="education">
+        <div className="hatched-band">
+          <div className="editorial-col h-full" />
+        </div>
+
+        <div className="section-band">
+          <div className="editorial-col">
+            <div className="p-6 sm:p-8 pb-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-editorial text-3xl sm:text-4xl font-bold tracking-tight">
+                  Education
+                </h2>
+                <span
+                  className="font-mono text-xs"
+                  style={{ color: "var(--fg-muted)" }}
+                >
+                  Academic &amp; Bootcamp Credentials
+                </span>
+              </div>
+            </div>
+
+            <div
+              className="divide-y border-t"
+              style={{ borderColor: "var(--border)" }}
+            >
+              {education.map((edu, idx) => (
+                <div
+                  key={idx}
+                  className="px-6 sm:px-8 py-5 flex items-start gap-3.5"
+                  style={{ borderColor: "var(--border)" }}
+                >
+                  <div
+                    className="mt-0.5 w-9 h-9 rounded-lg border flex items-center justify-center shrink-0"
+                    style={{
+                      borderColor: "var(--border)",
+                      backgroundColor: "var(--bg-subtle)",
+                      color: "var(--fg-secondary)",
+                    }}
+                  >
+                    <GraduationCap className="w-4 h-4" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-sm sm:text-base font-semibold">
+                        {edu.institution}
+                      </h3>
                       <span
-                        key={sIdx}
-                        className="px-2 py-0.5"
-                        style={{
-                          color: "#bd93f9",
-                          border: "1px solid #bd93f920",
-                          background: "rgba(189,147,249,0.06)",
-                          borderRadius: "3px",
-                        }}
+                        className="font-mono text-xs"
+                        style={{ color: "var(--fg-muted)" }}
                       >
-                        {skill}
+                        {edu.period}
                       </span>
-                    ))}
+                    </div>
+                    <p
+                      className="text-sm font-medium mt-0.5"
+                      style={{ color: "var(--fg-secondary)" }}
+                    >
+                      {edu.degree}
+                      {edu.status && (
+                        <span
+                          className="ml-2 font-mono text-xs"
+                          style={{ color: "var(--fg-muted)" }}
+                        >
+                          · {edu.status}
+                        </span>
+                      )}
+                    </p>
+                    {edu.description && (
+                      <p
+                        className="text-xs sm:text-[13px] mt-1.5 leading-relaxed"
+                        style={{ color: "var(--fg-muted)" }}
+                      >
+                        {edu.description}
+                      </p>
+                    )}
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-
-          {/* git log end indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.8 }}
-            className="flex items-center gap-2 text-xs pl-2"
-            style={{ color: "#6272a4", fontFamily: "JetBrains Mono, monospace" }}
-          >
-            <span>:</span>
-            <span style={{ color: "#50fa7b" }}>q</span>
-            <span>  # press q to exit git log</span>
-          </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
