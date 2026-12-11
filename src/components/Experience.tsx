@@ -39,7 +39,7 @@ export default function Experience() {
                   className="font-mono text-xs"
                   style={{ color: "var(--fg-muted)" }}
                 >
-                  4+ Years · Enterprise Banking &amp; FinTech
+                  5+ Years · Enterprise Banking &amp; FinTech
                 </span>
               </div>
             </div>

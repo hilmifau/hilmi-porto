@@ -37,7 +37,7 @@ export default function About() {
               <span>
                 I&apos;m <strong style={{ color: "var(--fg)" }}>Hilmi Fauzi</strong>,
                 a Senior Mobile Developer with{" "}
-                <strong style={{ color: "var(--fg)" }}>4+ years of experience</strong>{" "}
+                <strong style={{ color: "var(--fg)" }}>5+ years of experience</strong>{" "}
                 building high-reliability banking and financial products at{" "}
                 <a
                   href="#experience"

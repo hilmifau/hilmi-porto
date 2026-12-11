@@ -23,7 +23,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: "Hilmi Fauzi — Senior Mobile Developer (Android Native & React Native)",
   description:
-    "Hilmi Fauzi — Senior Mobile Developer specializing in Android Native (Kotlin/Java/XML), React Native, and full-stack web engineering (Next.js, TypeScript) with 4+ years experience across Bank BRI, Prudential Syariah, and CIMB Niaga.",
+    "Hilmi Fauzi — Senior Mobile Developer specializing in Android Native (Kotlin/Java/XML), React Native, and full-stack web engineering (Next.js, TypeScript) with 5+ years experience across Bank BRI, Prudential Syariah, and CIMB Niaga.",
   keywords: [
     "Hilmi Fauzi",
     "Senior Mobile Developer",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hilmi Fauzi — Senior Mobile Developer | Android Native & React Native",
     description:
-      "Senior Mobile Developer with 4+ years of hands-on experience delivering mission-critical applications across Tier-1 enterprise banking and modern web platforms.",
+      "Senior Mobile Developer with 5+ years of hands-on experience delivering mission-critical applications across Tier-1 enterprise banking and modern web platforms.",
     url: "https://my-portofolio-eight-wheat.vercel.app/",
     siteName: "Hilmi Fauzi Portfolio",
     locale: "en_US",

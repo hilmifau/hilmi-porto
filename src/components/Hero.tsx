@@ -54,7 +54,7 @@ export default function Hero() {
                 className="text-sm sm:text-[15px] leading-relaxed"
                 style={{ color: "var(--fg-secondary)" }}
               >
-                <strong style={{ color: "var(--fg)" }}>4+ years</strong> delivering
+                <strong style={{ color: "var(--fg)" }}>5+ years</strong> delivering
                 mission-critical mobile &amp; web applications across{" "}
                 <strong style={{ color: "var(--fg)" }}>Bank BRI</strong>,{" "}
                 <strong style={{ color: "var(--fg)" }}>Prudential Syariah</strong>, and{" "}

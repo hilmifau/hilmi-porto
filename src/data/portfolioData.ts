@@ -47,8 +47,8 @@ export const portfolioData = {
     role: "Senior Mobile Developer",
     subRole: "Android Native (Kotlin/Java) · React Native · Next.js",
     tagline: "Building reliable mobile & web products at enterprise scale",
-    taglineSecondary: "4+ years across Bank BRI, Prudential Syariah & CIMB Niaga",
-    bio: "Senior Mobile Developer with 4+ years of hands-on engineering experience delivering mission-critical mobile and web applications across Tier-1 banking and financial services (Bank BRI, CIMB Niaga, Prudential Syariah). Deep expertise in Android Native (Kotlin, Java, XML), cross-platform React Native, and modern full-stack web applications (Next.js, TypeScript, Node.js) with Clean MVVM architecture and banking-grade SSL Pinning security.",
+    taglineSecondary: "5+ years across Bank BRI, Prudential Syariah & CIMB Niaga",
+    bio: "Senior Mobile Developer with 5+ years of hands-on engineering experience delivering mission-critical mobile and web applications across Tier-1 banking and financial services (Bank BRI, CIMB Niaga, Prudential Syariah). Deep expertise in Android Native (Kotlin, Java, XML), cross-platform React Native, and modern full-stack web applications (Next.js, TypeScript, Node.js) with Clean MVVM architecture and banking-grade SSL Pinning security.",
     location: "Tangerang Selatan, Indonesia",
     availabilityNote: "Open to Remote / Hybrid · Full-time & Consulting",
     phone: "+62 858-3268-7037",
@@ -69,7 +69,7 @@ export const portfolioData = {
   },
 
   stats: [
-    { label: "Years Experience", value: "4+" },
+    { label: "Years Experience", value: "5+" },
     { label: "Agents & Users Served", value: "1M+" },
     { label: "Tier-1 Banking & FinTech", value: "3" },
     { label: "Production Uptime", value: "99.9%" },
